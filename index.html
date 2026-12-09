@@ -223,6 +223,31 @@
             @page { size: A4; margin: 8mm; }
         }
     </style>
+    <style id="modern-professional-theme">
+        :root { color-scheme: dark; --ui-navy:#0b1220; --ui-panel:#111c31; --ui-cyan:#38bdf8; --ui-indigo:#6366f1; }
+        body { background: radial-gradient(ellipse at 12% 0%, rgba(56,189,248,.11), transparent 36%), radial-gradient(ellipse at 92% 14%, rgba(99,102,241,.13), transparent 33%), linear-gradient(145deg,#070b14 0%,#0b1220 48%,#10172a 100%) !important; background-attachment:fixed !important; color:#e7edf7 !important; }
+        .glass-panel { background:rgba(15,23,42,.82) !important; border-color:rgba(96,165,250,.22) !important; box-shadow:0 16px 48px rgba(2,6,23,.35); }
+        .gold-gradient { background:linear-gradient(125deg,#22d3ee 0%,#3b82f6 52%,#6366f1 100%) !important; color:#fff !important; }
+        .account-btn-tab { background:rgba(15,23,42,.7); border-color:rgba(56,189,248,.36); color:#7dd3fc; }
+        .account-btn-tab:hover { background:rgba(56,189,248,.14); border-color:#38bdf8; box-shadow:0 6px 18px rgba(56,189,248,.18); }
+        .otp-login-input:focus { border-color:#38bdf8; box-shadow:0 0 0 4px rgba(56,189,248,.14); }
+        #cloud-loading { border-color:rgba(56,189,248,.45); color:#7dd3fc; }
+        .cloud-spinner { border-color:rgba(56,189,248,.2); border-top-color:#38bdf8; }
+        [class*="text-amber-"] { color:#7dd3fc !important; }
+        [class*="border-amber-"] { border-color:rgba(56,189,248,.36) !important; }
+        [class*="bg-amber-"] { background-color:rgba(56,189,248,.13) !important; }
+        [class*="ring-amber-"] { --tw-ring-color:rgba(56,189,248,.5) !important; }
+        input:focus, select:focus, textarea:focus { outline-color:rgba(56,189,248,.65); }
+        button { transition:filter .18s ease,transform .18s ease,box-shadow .18s ease; }
+        button:hover { filter:brightness(1.08); }
+        #swftEntityFilter { border-color:rgba(56,189,248,.5) !important; }
+        @media print {
+            #alAnharPrintRoot .pro-header { background:linear-gradient(135deg,#0b1220,#172554,#0f172a) !important; border-bottom-color:#38bdf8 !important; }
+            #alAnharPrintRoot .pro-header .brand-logo { background:linear-gradient(135deg,#22d3ee,#6366f1) !important; }
+            #alAnharPrintRoot .pro-title-bar { background:linear-gradient(90deg,#22d3ee,#6366f1) !important; }
+            #alAnharPrintRoot .pro-table thead th { color:#7dd3fc !important; border-bottom-color:#38bdf8 !important; }
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-24">
 
@@ -529,7 +554,7 @@
                         <table class="w-full text-right border-collapse">
                             <thead><tr class="bg-black/80 text-amber-400 text-xs uppercase tracking-wider border-b border-amber-500/20">
                                 <th class="p-4 text-center">وصول المبدئي</th><th class="p-4 text-center">وصول النهائي</th>
-                                <th class="p-4">اسم الشركة</th><th class="p-4">المبلغ الأساسي</th>
+                                <th class="p-4">صاحب الحساب</th><th class="p-4">المبلغ الأساسي</th>
                                 <th class="p-4">الحساب / الجهة</th><th class="p-4">بيانات الحساب والملاحظات</th>
                                 <th class="p-4">الموعد النهائي</th><th class="p-4">المرفقات</th><th class="p-4">الموظف / الحساب</th>
                             </tr></thead>
@@ -551,7 +576,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-right border-collapse">
                             <thead><tr class="bg-black/60 text-amber-400 text-xs border-b border-amber-500/20">
-                                <th class="p-3">الموعد النهائي</th><th class="p-3">الحالة</th><th class="p-3">الشركة</th><th class="p-3">تاريخ المعاملة</th><th class="p-3">المبلغ</th><th class="p-3">المرفقات</th><th class="p-3 text-center">تحكم</th>
+                                <th class="p-3">الموعد النهائي</th><th class="p-3">الحالة</th><th class="p-3">صاحب الحساب</th><th class="p-3">تاريخ المعاملة</th><th class="p-3">المبلغ</th><th class="p-3">المرفقات</th><th class="p-3 text-center">تحكم</th>
                             </tr></thead>
                             <tbody id="swftDeadlinesTableBody" class="divide-y divide-gray-800 text-sm"></tbody>
                         </table>
@@ -567,7 +592,7 @@
                 <div class="glass-panel p-4 rounded-2xl border border-amber-500/20 space-y-4 no-print">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs text-gray-400 mb-1">اختر الشركة (يشمل الحسابات في سلة المحذوفات):</label>
+                            <label class="block text-xs text-gray-400 mb-1">اختر الشركة أو الزبون (يشمل الحسابات في سلة المحذوفات):</label>
                             <select id="statementSwftCompany" onchange="renderSwftStatement()" class="w-full bg-black/50 border border-gray-700 rounded-xl p-2 text-sm text-white focus:outline-none"></select>
                         </div>
                     </div>
@@ -589,8 +614,8 @@
                         <p class="text-sm text-gray-300 text-center mt-1">كشف حساب رسمي للعميل</p>
                     </div>
                     <div class="border border-gray-800 p-4 rounded-xl grid grid-cols-2 gap-4 text-xs">
-                        <div><span class="text-gray-400">اسم الشركة:</span> <strong id="pdfCompName" class="text-white font-bold">--</strong></div>
-                        <div><span class="text-gray-400">كود الشركة:</span> <strong id="pdfCompCode" class="text-white font-bold font-mono">--</strong></div>
+                        <div><span id="pdfCompNameLabel" class="text-gray-400">اسم الحساب:</span> <strong id="pdfCompName" class="text-white font-bold">--</strong></div>
+                        <div><span id="pdfCompCodeLabel" class="text-gray-400">نوع الحساب / الكود:</span> <strong id="pdfCompCode" class="text-white font-bold font-mono">--</strong></div>
                         <div><span class="text-gray-400">التاريخ:</span> <strong id="pdfStatementDate" class="text-white font-mono">--</strong></div>
                         <div><span class="text-gray-400">عملة الكشف:</span> <strong id="pdfStatementCurrency" class="text-amber-400 font-bold">--</strong></div>
                     </div>
@@ -1277,6 +1302,19 @@
             westrinAccounts: [], westrinTransactions: [], westrinTrash: []
         };
 
+        function migrateLegacySwftCustomers() {
+            appDb.companies = appDb.companies || [];
+            const legacy = Array.isArray(appDb.swftCustomers) ? appDb.swftCustomers : [];
+            if (!legacy.length) { appDb.swftCustomers = []; return false; }
+            legacy.forEach(customer => {
+                const existing = appDb.companies.find(item => item.id === customer.id);
+                if (!existing) appDb.companies.push({ ...customer, code: '', entityType: 'customer', isDeleted: false });
+                else if (!existing.entityType && !existing.code) Object.assign(existing, customer, { entityType: 'customer' });
+            });
+            appDb.swftCustomers = [];
+            return true;
+        }
+
         let currentUser = null;
         let currentActiveCompanyId = null;
         let currentRmbContext = { type: 'ALL', id: null };
@@ -1312,6 +1350,7 @@
             const local = loadFromLocalStorage();
             if (local) {
                 appDb = local;
+                if (migrateLegacySwftCustomers()) { try { localStorage.setItem('alanhar_db', JSON.stringify(appDb)); } catch(e) {} }
                 isFirebaseReady = true;
                 updateAdminControls();
                 renderCompanies();
@@ -1335,6 +1374,8 @@
                         users: data.users || [], accessRequests: data.accessRequests || [],
                         westrinAccounts: data.westrinAccounts || [], westrinTransactions: data.westrinTransactions || [], westrinTrash: data.westrinTrash || []
                     };
+                    const customersMigrated = migrateLegacySwftCustomers();
+                    if (customersMigrated) scheduleCloudSave();
                     const adminExists = appDb.users.some(u => u.id === 'admin-tarek');
                     if (!adminExists) {
                         appDb.users.unshift({ id: 'admin-tarek', name: 'TAREK', code: '8008', role: 'admin', status: 'approved' });
@@ -1824,7 +1865,7 @@
                 let tr = document.createElement('tr');
                 tr.className = "hover:bg-white/5 transition";
                 tr.innerHTML = `
-                    <td class="p-3 font-bold text-amber-400">${comp ? escapeHtml(comp.name) : 'شركة محذوفة'}</td>
+                    <td class="p-3 font-bold text-amber-400">${comp ? `${comp.entityType === 'customer' ? '👤' : '🏢'} ${escapeHtml(comp.name)}` : 'حساب غير موجود'}</td>
                     <td class="p-3 font-mono text-gray-300">${t.date}</td>
                     <td class="p-3 font-mono font-bold text-white">${formatMoney(t.amount)}</td>
                     <td class="p-3 font-bold text-amber-300">${curr}</td>
@@ -1852,8 +1893,147 @@
             document.querySelectorAll('#addCompanyModal .company-only-field').forEach(el => el.classList.toggle('hidden', type === 'customer'));
             document.getElementById('companyContact').previousElementSibling.textContent = type === 'customer' ? 'اسم الشخص المسؤول (اختياري)' : 'الشخص المسؤول';
         }
+        function openAddCompanyModal() {
+            document.getElementById('editingCompanyId').value = '';
+            document.getElementById('companyEntityType').disabled = false;
+            const directory = document.getElementById('swftEntityFilter')?.value || 'companies';
+            document.getElementById('companyEntityType').value = directory === 'customers' ? 'customer' : 'company';
+            document.getElementById('inputCompanyName').value = '';
+            document.getElementById('inputCompanyCode').value = '';
+            document.getElementById('companyContact').value = '';
+            document.getElementById('companyPhone').value = '';
+            document.getElementById('companyEmail').value = '';
+            document.getElementById('companyAddress').value = '';
+            document.getElementById('companyNotes').value = '';
+            tempCompanyAttachments = [];
+            document.getElementById('companyAttachmentInput').value = '';
+            renderCompanyAttachmentsPreview();
+            switchSwftEntityFormType();
+            document.getElementById('modalCompanyTitle').textContent = directory === 'customers' ? 'إضافة زبون جديد (SWFT)' : 'إضافة شركة جديدة (SWFT)';
+            openModal('addCompanyModal');
+        }
+        function openEditCompanyModal(id) {
+            const comp = (appDb.companies || []).find(c => c.id === id);
+            if (!comp) return;
+            document.getElementById('editingCompanyId').value = comp.id;
+            document.getElementById('companyEntityType').value = comp.entityType === 'customer' ? 'customer' : 'company';
+            document.getElementById('companyEntityType').disabled = true;
+            document.getElementById('inputCompanyName').value = comp.name || '';
+            document.getElementById('inputCompanyCode').value = comp.code || '';
+            document.getElementById('companyContact').value = comp.contactPerson || '';
+            document.getElementById('companyPhone').value = comp.phone || '';
+            document.getElementById('companyEmail').value = comp.email || '';
+            document.getElementById('companyAddress').value = comp.address || '';
+            document.getElementById('companyNotes').value = comp.notes || '';
+            tempCompanyAttachments = (comp.attachments || []).map(a => ({...a}));
+            document.getElementById('companyAttachmentInput').value = '';
+            renderCompanyAttachmentsPreview();
+            switchSwftEntityFormType();
+            document.getElementById('modalCompanyTitle').textContent = comp.entityType === 'customer' ? 'تعديل بيانات الزبون' : 'تعديل بيانات الشركة';
+            openModal('addCompanyModal');
+        }
+        async function saveCompany() {
+            const editId = document.getElementById('editingCompanyId').value;
+            const type = document.getElementById('companyEntityType').value === 'customer' ? 'customer' : 'company';
+            const name = document.getElementById('inputCompanyName').value.trim();
+            const code = document.getElementById('inputCompanyCode').value.trim();
+            if (!name) return alert(type === 'customer' ? 'الرجاء إدخال اسم الزبون.' : 'الرجاء إدخال اسم الشركة.');
+            if (type === 'company' && !code) return alert('الرجاء إدخال كود الشركة.');
+            const profile = {
+                name, code: type === 'customer' ? '' : code, entityType:type,
+                contactPerson:document.getElementById('companyContact').value.trim(),
+                phone:document.getElementById('companyPhone').value.trim(),
+                email:type === 'customer' ? '' : document.getElementById('companyEmail').value.trim(),
+                address:type === 'customer' ? '' : document.getElementById('companyAddress').value.trim(),
+                notes:document.getElementById('companyNotes').value.trim(),
+                attachments:type === 'customer' ? [] : tempCompanyAttachments.map(a => ({...a}))
+            };
+            appDb.companies = appDb.companies || [];
+            if (editId) {
+                const record = appDb.companies.find(c => c.id === editId);
+                if (record) Object.assign(record, profile);
+            } else {
+                appDb.companies.push({id:(type === 'customer' ? 'CUS-' : 'CO-') + Date.now() + '-' + Math.random().toString(36).slice(2,7), ...profile, isDeleted:false, createdAt:new Date().toISOString()});
+            }
+            await saveToFirebase(appDb);
+            closeModal('addCompanyModal');
+            document.getElementById('companyEntityType').disabled = false;
+            renderCompanies();
+            showToast(editId ? 'تم تعديل الحساب!' : (type === 'customer' ? 'تمت إضافة الزبون!' : 'تمت إضافة الشركة!'));
+        }
+        function deleteCompany(id) {
+            const comp = (appDb.companies || []).find(c => c.id === id);
+            if (!comp) return;
+            if (comp.entityType === 'customer') return deleteSwftCustomer(id);
+            const hasTransactions = (appDb.transactions || []).some(t => t.companyId === id);
+            const typeLabel = comp.entityType === 'customer' ? 'الزبون' : 'الشركة';
+            if (!confirm(hasTransactions ? `${typeLabel} "${comp.name}" لديها معاملات. سيتم نقل الحساب إلى سلة المحذوفات مع الاحتفاظ بالمعاملات. متابعة؟` : `${typeLabel} "${comp.name}" لا تحتوي معاملات. سيتم حذفها نهائياً. متابعة؟`)) return;
+            if (hasTransactions) comp.isDeleted = true;
+            else appDb.companies = appDb.companies.filter(c => c.id !== id);
+            saveToFirebase(appDb);
+            renderCompanies(); renderSwftTrash();
+            showToast(hasTransactions ? 'نُقل الحساب لسلة المحذوفات مع الاحتفاظ بسجلاته.' : 'تم الحذف النهائي.');
+        }
+        async function restoreCompany(id) {
+            const comp = (appDb.companies || []).find(c => c.id === id);
+            if (comp) { comp.isDeleted = false; await saveToFirebase(appDb); renderCompanies(); renderSwftTrash(); showToast('تم استعادة الحساب!'); }
+        }
+        function renderCompanies() {
+            const tbody = document.getElementById('companiesTableBody');
+            if (!tbody) return;
+            const filter = document.getElementById('swftEntityFilter')?.value || 'companies';
+            const isCustomerView = filter === 'customers';
+            const head = document.getElementById('swftEntityTableHead');
+            if (head) head.innerHTML = `<tr class="bg-slate-950/70 text-sky-300 text-xs uppercase tracking-wider border-b border-sky-500/20"><th class="p-4">${isCustomerView ? 'النوع' : 'كود الشركة'}</th><th class="p-4">${isCustomerView ? 'اسم الزبون' : 'اسم الشركة'}</th><th class="p-4">${isCustomerView ? 'الهاتف' : 'الملفات'}</th><th class="p-4 text-center">الإجراءات</th></tr>`;
+            document.getElementById('swftEntityHeading').textContent = isCustomerView ? 'إدارة الزبائن (SWFT)' : 'إدارة الشركات (SWFT)';
+            document.getElementById('swftEntityHint').textContent = isCustomerView ? 'الزبائن هنا يمكنهم إنشاء وإدارة معاملات SWFT مثل الشركات.' : 'إدارة بيانات الشركات وملفاتها ومعاملاتها.';
+            const list = (appDb.companies || []).filter(c => !c.isDeleted && (isCustomerView ? c.entityType === 'customer' : c.entityType !== 'customer')).sort((a,b)=>(a.name||'').localeCompare(b.name||'', 'ar'));
+            tbody.innerHTML = '';
+            if (!list.length) { tbody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-gray-500">${isCustomerView ? 'لا يوجد زبائن مسجلون.' : 'لا توجد شركات مسجلة.'}</td></tr>`; return; }
+            list.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-sky-950/25 transition';
+                if (isCustomerView) {
+                    row.innerHTML = `<td class="p-4 font-bold text-sky-300">👤 زبون</td><td class="p-4 font-semibold text-white">${escapeHtml(item.name||'')}</td><td class="p-4 font-mono text-gray-300" dir="ltr">${escapeHtml(item.phone||'—')}</td><td class="p-4 text-center"><div class="flex flex-wrap justify-center gap-2"><button onclick="openCompanyDetails('${item.id}')" class="bg-gradient-to-r from-sky-600 to-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">المعاملات</button><button onclick="openEditSwftCustomer('${item.id}')" class="bg-indigo-500/20 text-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold">تعديل</button><button onclick="deleteSwftCustomer('${item.id}')" class="bg-red-600/20 text-red-300 px-3 py-1.5 rounded-lg text-xs font-bold">حذف</button></div></td>`;
+                } else {
+                    const count=(item.attachments||[]).length;
+                    row.innerHTML = `<td class="p-4 font-mono text-sky-300 font-bold">${escapeHtml(item.code||'—')}</td><td class="p-4 font-semibold text-white">${escapeHtml(item.name||'')}</td><td class="p-4 text-gray-300">${count ? `📎 ${count} ملف` : '—'}</td><td class="p-4 text-center"><div class="flex flex-wrap justify-center gap-2"><button onclick="openCompanyDetails('${item.id}')" class="bg-gradient-to-r from-sky-600 to-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">المعاملات</button><button onclick="openCompanyProfile('${item.id}')" class="bg-slate-700 text-slate-100 px-3 py-1.5 rounded-lg text-xs font-bold">الملف</button><button onclick="openEditCompanyModal('${item.id}')" class="bg-indigo-500/20 text-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold">تعديل</button><button onclick="deleteCompany('${item.id}')" class="bg-red-600/20 text-red-300 px-3 py-1.5 rounded-lg text-xs font-bold">حذف</button></div></td>`;
+                }
+                tbody.appendChild(row);
+            });
+        }
+        function handleCompanyFileUpload(event) {
+            const files=Array.from(event.target.files||[]);
+            for (const file of files) {
+                const type=file.type.startsWith('image/')?'image':(file.type==='application/pdf'?'pdf':null);
+                if (!type) { alert(`نوع الملف غير مسموح: ${file.name}. أرفق PDF أو صورة فقط.`); continue; }
+                if (file.size>350*1024) { alert(`حجم الملف "${file.name}" أكبر من 350KB.`); continue; }
+                const total=tempCompanyAttachments.reduce((n,a)=>n+(Number(a.sizeBytes)||Math.ceil((a.dataUrl||'').length*.75)),0);
+                if (total+file.size>700*1024) { alert('إجمالي مرفقات الشركة لا يمكن أن يتجاوز 700KB.'); break; }
+                const reader=new FileReader();
+                reader.onload=()=>{tempCompanyAttachments.push({id:'COATT-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:file.name,mime:file.type,type,sizeBytes:file.size,dataUrl:reader.result});renderCompanyAttachmentsPreview();};
+                reader.onerror=()=>alert(`تعذرت قراءة الملف: ${file.name}`);
+                reader.readAsDataURL(file);
+            }
+            event.target.value='';
+        }
+        function renderCompanyAttachmentsPreview() {
+            const wrap=document.getElementById('companyAttachmentsPreview'); if(!wrap)return;
+            if(!tempCompanyAttachments.length){wrap.innerHTML='<span class="text-[11px] text-gray-500 italic">لا توجد مرفقات بعد...</span>';return;}
+            wrap.innerHTML=tempCompanyAttachments.map((a,i)=>`<span class="file-chip ${a.type==='image'?'img':a.type==='pdf'?'pdf':''}"><button type="button" onclick="openCompanyTempAttachment(${i})">${a.type==='image'?'🖼️':'📄'} ${escapeHtml(a.name)}</button><button type="button" class="text-red-400 font-black" onclick="removeCompanyAttachment(${i})">×</button></span>`).join('');
+        }
+        function removeCompanyAttachment(index){tempCompanyAttachments.splice(index,1);renderCompanyAttachmentsPreview();}
+        function openCompanyTempAttachment(index){const a=tempCompanyAttachments[index];if(a?.dataUrl)window.open(a.dataUrl,'_blank','noopener');}
+        function openCompanyAttachment(companyId,attachmentId){const c=(appDb.companies||[]).find(x=>x.id===companyId);const a=(c?.attachments||[]).find(x=>x.id===attachmentId);if(a?.dataUrl)window.open(a.dataUrl,'_blank','noopener');}
+        function openCompanyProfile(id){
+            const c=(appDb.companies||[]).find(x=>x.id===id);if(!c)return;
+            const attachments=c.attachments||[];
+            const rows=[['نوع الحساب',c.entityType==='customer'?'زبون':'شركة'],['الاسم',c.name],['الكود',c.entityType==='customer'?'—':(c.code||'—')],['الشخص المسؤول',c.contactPerson||'—'],['الهاتف',c.phone||'—'],['البريد الإلكتروني',c.email||'—'],['العنوان',c.address||'—'],['ملاحظات',c.notes||'—']];
+            document.getElementById('companyProfileContent').innerHTML=`<h4 class="text-xl font-black text-white">${escapeHtml(c.name)}</h4><div class="grid sm:grid-cols-2 gap-3">${rows.map(([k,v])=>`<div class="bg-slate-950/50 border border-slate-700 rounded-xl p-3"><div class="text-xs text-sky-300 mb-1">${k}</div><div class="text-sm text-white whitespace-pre-wrap break-words">${escapeHtml(v)}</div></div>`).join('')}</div><div class="bg-slate-950/40 border border-slate-700 rounded-xl p-3"><h5 class="text-sm font-bold text-sky-300 mb-2">الملفات والصور</h5>${attachments.length?attachments.map(a=>`<button class="file-chip ${a.type==='image'?'img':'pdf'} m-1" onclick="openCompanyAttachment('${c.id}','${a.id}')">${a.type==='image'?'🖼️':'📄'} ${escapeHtml(a.name)}</button>`).join(''):'<span class="text-gray-500 text-xs">لا توجد ملفات مرفقة.</span>'}</div>`;
+            openModal('companyProfileModal');
+        }
         function openEditSwftCustomer(id) {
-            const c = (appDb.swftCustomers || []).find(x => x.id === id); if (!c) return;
+            const c = (appDb.companies || []).find(x => x.id === id && x.entityType === 'customer'); if (!c) return;
             document.getElementById('editingCompanyId').value = c.id;
             document.getElementById('companyEntityType').value = 'customer';
             document.getElementById('companyEntityType').disabled = true;
@@ -1869,7 +2049,7 @@
             switchSwftEntityFormType(); openModal('addCompanyModal');
         }
         function openSwftCustomerModal(id = '') {
-            const customer = id ? (appDb.swftCustomers || []).find(c => c.id === id) : null;
+            const customer = id ? (appDb.companies || []).find(c => c.id === id && c.entityType === 'customer') : null;
             document.getElementById('editingSwftCustomerId').value = customer ? customer.id : '';
             document.getElementById('swftCustomerModalTitle').textContent = customer ? 'تعديل بيانات الزبون' : 'إضافة زبون';
             document.getElementById('swftCustomerName').value = customer?.name || '';
@@ -1882,151 +2062,19 @@
             const name = document.getElementById('swftCustomerName').value.trim();
             if (!name) return alert('اكتب اسم الزبون.');
             const record = { name, phone: document.getElementById('swftCustomerPhone').value.trim(), notes: document.getElementById('swftCustomerNotes').value.trim() };
-            appDb.swftCustomers = appDb.swftCustomers || [];
-            if (id) { const customer = appDb.swftCustomers.find(c => c.id === id); if (customer) Object.assign(customer, record); }
-            else appDb.swftCustomers.push({ id: 'CUS-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), ...record, createdAt: new Date().toISOString() });
-            await saveToFirebase(appDb); closeModal('swftCustomerModal'); renderSwftCustomers(); showToast(id ? 'تم تعديل الزبون.' : 'تمت إضافة الزبون.');
+            appDb.companies = appDb.companies || [];
+            if (id) { const customer = appDb.companies.find(c => c.id === id && c.entityType === 'customer'); if (customer) Object.assign(customer, record, { entityType:'customer' }); }
+            else appDb.companies.push({ id: 'CUS-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), ...record, code:'', entityType:'customer', isDeleted:false, createdAt: new Date().toISOString() });
+            await saveToFirebase(appDb); closeModal('swftCustomerModal'); renderSwftCustomers(); renderCompanies(); showToast(id ? 'تم تعديل الزبون.' : 'تمت إضافة الزبون.');
         }
         async function deleteSwftCustomer(id) {
-            const c = (appDb.swftCustomers || []).find(x => x.id === id);
+            const c = (appDb.companies || []).find(x => x.id === id && x.entityType === 'customer');
             if (!c || !confirm(`حذف الزبون "${c.name}"؟`)) return;
-            appDb.swftCustomers = appDb.swftCustomers.filter(x => x.id !== id);
-            await saveToFirebase(appDb); renderSwftCustomers(); showToast('تم حذف الزبون.');
-        }
-        async function handleCompanyFileUpload(event) {
-            for (const file of Array.from(event.target.files || [])) {
-                const type = file.type.startsWith('image/') ? 'image' : (file.type === 'application/pdf' ? 'pdf' : null);
-                if (!type) { alert(`أرفق PDF أو صورة فقط: ${file.name}`); continue; }
-                if (file.size > 350 * 1024) { alert(`حجم الملف "${file.name}" أكبر من 350KB.`); continue; }
-                const currentBytes = tempCompanyAttachments.reduce((sum,a) => sum + (Number(a.sizeBytes) || Math.ceil((a.dataUrl || '').length * 0.75)), 0);
-                if (currentBytes + file.size > 700 * 1024) { alert('إجمالي مرفقات الشركة لا يمكن أن يتجاوز 700KB.'); break; }
-                const dataUrl = await new Promise(resolve => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => resolve(null); r.readAsDataURL(file); });
-                if (dataUrl) tempCompanyAttachments.push({ id: 'COATT-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), name: file.name, mime: file.type, type, sizeBytes: file.size, dataUrl });
-                else alert(`تعذرت قراءة الملف ${file.name}`);
-            }
-            event.target.value = ''; renderCompanyAttachmentsPreview();
-        }
-        function renderCompanyAttachmentsPreview() {
-            const wrap = document.getElementById('companyAttachmentsPreview'); if (!wrap) return;
-            if (!tempCompanyAttachments.length) { wrap.innerHTML = '<span class="text-[11px] text-gray-500 italic">لا توجد ملفات مرفقة</span>'; return; }
-            wrap.innerHTML = tempCompanyAttachments.map((a,i) => `<span class="file-chip ${a.type === 'image' ? 'img' : 'pdf'}"><button type="button" onclick="openCompanyTempAttachment(${i})">${a.type === 'image' ? '🖼️' : '📄'} ${escapeHtml(a.name)}</button><button type="button" class="text-red-400 font-black" onclick="removeCompanyAttachment(${i})">×</button></span>`).join('');
-        }
-        function removeCompanyAttachment(i) { tempCompanyAttachments.splice(i,1); renderCompanyAttachmentsPreview(); }
-        function openCompanyTempAttachment(i) { const a=tempCompanyAttachments[i]; if (a?.dataUrl) window.open(a.dataUrl,'_blank','noopener'); }
-        function openCompanyAttachment(companyId, attachmentId) { const c=(appDb.companies||[]).find(x=>x.id===companyId); const a=(c?.attachments||[]).find(x=>x.id===attachmentId); if(a?.dataUrl) window.open(a.dataUrl,'_blank','noopener'); }
-        function openCompanyProfile(id) {
-            const c=(appDb.companies||[]).find(x=>x.id===id); if(!c) return;
-            const fields=[['الكود',c.code],['الشخص المسؤول',c.contactPerson],['الهاتف',c.phone],['البريد الإلكتروني',c.email],['العنوان',c.address],['معلومات وملاحظات',c.notes]];
-            const data=fields.map(([label,value])=>`<div class="bg-black/30 border border-gray-800 rounded-xl p-3"><div class="text-[11px] text-gray-400 mb-1">${label}</div><div class="text-sm text-white whitespace-pre-wrap break-words">${escapeHtml(value||'—')}</div></div>`).join('');
-            const files=(c.attachments||[]).map(a=>`<button class="file-chip ${a.type==='image'?'img':'pdf'}" onclick="openCompanyAttachment('${c.id}','${a.id}')">${a.type==='image'?'🖼️':'📄'} ${escapeHtml(a.name)}</button>`).join(' ') || '<p class="text-xs text-gray-500">لا توجد مرفقات لهذا الملف.</p>';
-            document.getElementById('companyProfileContent').innerHTML=`<h4 class="text-xl font-black text-amber-300">${escapeHtml(c.name)}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${data}</div><div class="border-t border-gray-800 pt-3"><h5 class="text-sm font-bold text-amber-300 mb-2">الصور وملفات PDF</h5><div class="flex flex-wrap gap-2">${files}</div></div><div class="flex justify-end"><button onclick="closeModal('companyProfileModal');openEditCompanyModal('${c.id}')" class="gold-gradient text-black font-bold px-4 py-2 rounded-xl text-sm">تعديل الملف</button></div>`;
-            openModal('companyProfileModal');
-        }
-
-        function openAddCompanyModal() {
-            document.getElementById('editingCompanyId').value = '';
-            document.getElementById('companyEntityType').value = document.getElementById('swftEntityFilter')?.value === 'customers' ? 'customer' : 'company';
-            document.getElementById('companyEntityType').disabled = false;
-            document.getElementById('modalCompanyTitle').innerText = 'إضافة شركة جديدة (SWFT)';
-            document.getElementById('inputCompanyName').value = '';
-            document.getElementById('inputCompanyCode').value = '';
-            ['companyContact','companyPhone','companyEmail','companyAddress','companyNotes'].forEach(id => document.getElementById(id).value = '');
-            tempCompanyAttachments = [];
-            renderCompanyAttachmentsPreview();
-            switchSwftEntityFormType();
-            openModal('addCompanyModal');
-        }
-        function openEditCompanyModal(id) {
-            let comp = appDb.companies.find(c => c.id === id);
-            if (!comp) return;
-            document.getElementById('editingCompanyId').value = comp.id;
-            document.getElementById('companyEntityType').value = 'company';
-            document.getElementById('companyEntityType').disabled = true;
-            document.getElementById('modalCompanyTitle').innerText = 'تعديل بيانات الشركة';
-            document.getElementById('inputCompanyName').value = comp.name;
-            document.getElementById('inputCompanyCode').value = comp.code;
-            document.getElementById('companyContact').value = comp.contactPerson || '';
-            document.getElementById('companyPhone').value = comp.phone || '';
-            document.getElementById('companyEmail').value = comp.email || '';
-            document.getElementById('companyAddress').value = comp.address || '';
-            document.getElementById('companyNotes').value = comp.notes || '';
-            tempCompanyAttachments = (comp.attachments || []).map(a => ({ ...a }));
-            renderCompanyAttachmentsPreview();
-            switchSwftEntityFormType();
-            openModal('addCompanyModal');
-        }
-        async function saveCompany() {
-            const editId = document.getElementById('editingCompanyId').value;
-            const type = document.getElementById('companyEntityType').value || 'company';
-            const name = document.getElementById('inputCompanyName').value.trim();
-            const code = document.getElementById('inputCompanyCode').value.trim();
-            const shared = { name, contactPerson: document.getElementById('companyContact').value.trim(), phone: document.getElementById('companyPhone').value.trim(), notes: document.getElementById('companyNotes').value.trim() };
-            if (!name) return alert(type === 'customer' ? 'الرجاء كتابة اسم الزبون.' : 'الرجاء كتابة اسم الشركة.');
-            if (type === 'company') {
-                if (!code) return alert('الرجاء إدخال كود الشركة.');
-                const profile = { ...shared, code, email: document.getElementById('companyEmail').value.trim(), address: document.getElementById('companyAddress').value.trim(), attachments: tempCompanyAttachments.map(a => ({...a})) };
-                if (editId) { const comp = appDb.companies.find(c => c.id === editId); if (comp) Object.assign(comp, profile); }
-                else appDb.companies.push({ id: Date.now().toString(), ...profile, isDeleted: false });
-                document.getElementById('swftEntityFilter').value = 'companies';
-            } else {
-                appDb.swftCustomers = appDb.swftCustomers || [];
-                const profile = { ...shared };
-                if (editId) { const customer = appDb.swftCustomers.find(c => c.id === editId); if (customer) Object.assign(customer, profile); }
-                else appDb.swftCustomers.push({ id: 'CUS-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), ...profile, createdAt: new Date().toISOString() });
-                document.getElementById('swftEntityFilter').value = 'customers';
-            }
-            await saveToFirebase(appDb);
-            document.getElementById('companyEntityType').disabled = false;
-            closeModal('addCompanyModal'); renderCompanies();
-            showToast(editId ? 'تم تعديل الحساب.' : 'تمت إضافة الحساب.');
-        }
-        function deleteCompany(id) {
-            let hasTransactions = appDb.transactions.some(t => t.companyId === id);
-            let comp = appDb.companies.find(c => c.id === id);
-            if (hasTransactions) {
-                if (confirm(`الشركة "${comp ? comp.name : ''}" لديها معاملات. سيتم نقلها لسلة المحذوفات. متابعة؟`)) {
-                    comp.isDeleted = true; saveToFirebase(appDb); renderCompanies();
-                    showToast('نُقلت لسلة المحذوفات.');
-                }
-            } else {
-                if (confirm(`الشركة "${comp ? comp.name : ''}" لا تحتوي معاملات. سيتم حذفها نهائياً. متابعة؟`)) {
-                    appDb.companies = appDb.companies.filter(c => c.id !== id);
-                    saveToFirebase(appDb); renderCompanies();
-                    showToast('تم الحذف النهائي.');
-                }
-            }
-        }
-        async function restoreCompany(id) {
-            let comp = appDb.companies.find(c => c.id === id);
-            if (comp) { comp.isDeleted = false; await saveToFirebase(appDb); renderCompanies(); renderSwftTrash(); showToast('تم الاستعادة!'); }
-        }
-        function renderCompanies() {
-            const tbody = document.getElementById('companiesTableBody'); if (!tbody) return;
-            const selector = document.getElementById('swftEntityFilter');
-            const type = selector ? selector.value : 'companies';
-            const isCustomer = type === 'customers';
-            const heading = document.getElementById('swftEntityHeading');
-            const hint = document.getElementById('swftEntityHint');
-            const addBtn = document.getElementById('swftAddEntityBtn');
-            const trashBtn = document.getElementById('swftTrashEntityBtn');
-            const thead = document.getElementById('swftEntityTableHead');
-            if (heading) { heading.textContent = isCustomer ? 'إدارة الزبائن (SWFT)' : 'إدارة الشركات (SWFT)'; heading.className = `text-xl font-bold text-white border-r-4 ${isCustomer ? 'border-sky-500' : 'border-amber-500'} pr-3`; }
-            if (hint) hint.textContent = isCustomer ? 'قائمة الزبائن مستقلة عن الشركات؛ استخدم إضافة حساب واختر نوعه.' : 'اختر ملف الشركة للرجوع إلى معلوماتها ومستنداتها، أو افتح معاملاتها.';
-            if (addBtn) { addBtn.textContent = isCustomer ? '＋ إضافة زبون' : '＋ إضافة شركة'; addBtn.className = isCustomer ? 'bg-gradient-to-r from-sky-500 to-violet-600 text-white font-black px-5 py-2 rounded-xl text-sm shadow-lg' : 'gold-gradient text-black font-black px-5 py-2 rounded-xl text-sm shadow-lg'; }
-            if (trashBtn) trashBtn.classList.toggle('hidden', isCustomer);
-            if (thead) thead.innerHTML = isCustomer
-                ? '<tr class="bg-gradient-to-l from-sky-950 to-violet-950 text-sky-200 text-xs border-b border-sky-500/30"><th class="p-4">اسم الزبون</th><th class="p-4">رقم الهاتف</th><th class="p-4">معلومات / ملاحظات</th><th class="p-4 text-center">الإجراءات</th></tr>'
-                : '<tr class="bg-gradient-to-l from-amber-950 to-blue-950 text-amber-300 text-xs border-b border-amber-500/30"><th class="p-4">كود الشركة</th><th class="p-4">اسم الشركة</th><th class="p-4">الملف والمرفقات</th><th class="p-4 text-center">الإجراءات</th></tr>';
-            tbody.innerHTML = '';
-            if (isCustomer) {
-                const list = (appDb.swftCustomers || []).slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'', 'ar'));
-                if (!list.length) { tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-gray-500">لا يوجد زبائن مسجلون. اختر «إضافة زبون» لإضافة أول حساب.</td></tr>'; return; }
-                tbody.innerHTML = list.map(c => `<tr class="hover:bg-sky-950/30"><td class="p-4 text-white font-bold">👤 ${escapeHtml(c.name||'')}</td><td class="p-4 font-mono text-sky-200" dir="ltr">${escapeHtml(c.phone||'—')}</td><td class="p-4 text-xs text-gray-300 whitespace-pre-wrap">${escapeHtml(c.notes||'—')}</td><td class="p-4 text-center"><button onclick="openEditSwftCustomer('${c.id}')" class="text-sky-300 font-bold text-xs ml-3">تعديل</button><button onclick="deleteSwftCustomer('${c.id}')" class="text-red-400 font-bold text-xs">حذف</button></td></tr>`).join('');
-                return;
-            }
-            const list=(appDb.companies||[]).filter(c=>!c.isDeleted);
-            if (!list.length) { tbody.innerHTML='<tr><td colspan="4" class="text-center py-8 text-gray-500">لا توجد شركات مسجلة.</td></tr>'; return; }
-            tbody.innerHTML=list.map(c=>`<tr class="hover:bg-amber-950/20"><td class="p-4 font-mono text-amber-300 font-bold">${escapeHtml(c.code||'')}</td><td class="p-4 text-white font-bold">🏢 ${escapeHtml(c.name||'')}</td><td class="p-4 text-xs text-gray-300">${(c.attachments||[]).length ? `<span class="text-emerald-300">📎 ${c.attachments.length} ملف</span>` : '<span class="text-gray-500">لا توجد مرفقات</span>'}<div class="text-[10px] text-gray-500 mt-1">${escapeHtml(c.phone||'')}</div></td><td class="p-4 text-center flex flex-wrap justify-center gap-2"><button onclick="openCompanyProfile('${c.id}')" class="bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold">الملف</button><button onclick="openCompanyDetails('${c.id}')" class="bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black px-3 py-1.5 rounded-lg text-xs font-bold">المعاملات</button><button onclick="openEditCompanyModal('${c.id}')" class="bg-blue-600/20 text-blue-300 hover:bg-blue-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold">تعديل</button><button onclick="deleteCompany('${c.id}')" class="bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold">حذف</button></td></tr>`).join('');
+            const hasTransactions = (appDb.transactions || []).some(t => t.companyId === id);
+            if (hasTransactions) c.isDeleted = true;
+            else appDb.companies = appDb.companies.filter(x => x.id !== id);
+            await saveToFirebase(appDb); renderCompanies(); renderSwftTrash();
+            showToast(hasTransactions ? 'تم نقل الزبون إلى المحذوفات للحفاظ على معاملاته.' : 'تم حذف الزبون.');
         }
         function renderSwftCustomers() { renderCompanies(); }
         function renderSwftTrash() {
@@ -2039,7 +2087,7 @@
                 let tr = document.createElement('tr');
                 tr.className = "hover:bg-white/5 transition";
                 tr.innerHTML = `
-                    <td class="p-4 font-mono text-red-400 font-bold">${escapeHtml(comp.code)}</td>
+                    <td class="p-4 font-mono text-red-400 font-bold">${escapeHtml(comp.entityType === 'customer' ? 'زبون' : (comp.code || '—'))}</td>
                     <td class="p-4 font-semibold text-white">${escapeHtml(comp.name)}</td>
                     <td class="p-4 text-center flex justify-center gap-2">
                         <button onclick="restoreCompany('${comp.id}')" class="bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">استعادة ↩</button>
@@ -2053,7 +2101,7 @@
             let comp = appDb.companies.find(c => c.id === compId);
             if (!comp) return;
             document.getElementById('currentCompanyName').innerText = comp.name;
-            document.getElementById('currentCompanyCode').innerText = `الكود: ${comp.code}`;
+            document.getElementById('currentCompanyCode').innerText = comp.entityType === 'customer' ? 'نوع الحساب: زبون' : `كود الشركة: ${comp.code || '—'}`;
             resetCompanyDateToToday();
             ['home', 'preview', 'deadlines', 'statements', 'trash'].forEach(t => {
                 let el = document.getElementById(`swft-tab-${t}`);
@@ -2157,7 +2205,7 @@
                     appDb.transactions[idx] = { ...appDb.transactions[idx], date, finalDueDate, attachments: tempSwftAttachments.map(a => ({ ...a })), amount, currency, account, note, c1CalculatedAmount: c1Calc, c2CalculatedAmount: c2Calc, finalTotal: amount + c1Calc + c2Calc, updatedByName: currentUser ? currentUser.name : '' };
                 }
             } else {
-                appDb.transactions.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 6), companyId: currentActiveCompanyId, date, finalDueDate, attachments: tempSwftAttachments.map(a => ({ ...a })), amount, currency, account, note, c1CalculatedAmount: c1Calc, c2CalculatedAmount: c2Calc, finalTotal: amount + c1Calc + c2Calc, employeeName: currentUser ? currentUser.name : 'غير محدد', createdById: currentUser ? currentUser.id : null, initialChecked: false, finalChecked: false });
+                appDb.transactions.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 6), companyId: currentActiveCompanyId, entityType: ((appDb.companies || []).find(c => c.id === currentActiveCompanyId)?.entityType || 'company'), date, finalDueDate, attachments: tempSwftAttachments.map(a => ({ ...a })), amount, currency, account, note, c1CalculatedAmount: c1Calc, c2CalculatedAmount: c2Calc, finalTotal: amount + c1Calc + c2Calc, employeeName: currentUser ? currentUser.name : 'غير محدد', createdById: currentUser ? currentUser.id : null, initialChecked: false, finalChecked: false });
             }
             await saveToFirebase(appDb);
             closeModal('addTransactionModal');
@@ -2236,7 +2284,7 @@
                 tr.innerHTML = `
                     <td class="p-4 text-center"><input type="checkbox" ${t.initialChecked ? 'checked' : ''} onchange="toggleTransactionStatus('${t.id}', 'initial')" class="w-5 h-5 accent-amber-500 rounded cursor-pointer"></td>
                     <td class="p-4 text-center"><input type="checkbox" ${t.finalChecked ? 'checked' : ''} onchange="toggleTransactionStatus('${t.id}', 'final')" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer"></td>
-                    <td class="p-4 font-bold text-amber-400">${comp ? escapeHtml(comp.name) : 'شركة غير محددة'} ${comp && comp.isDeleted ? '<span class="text-red-400 text-xs">(محذوفة)</span>' : ''}</td>
+                    <td class="p-4 font-bold text-amber-400">${comp ? `${comp.entityType === 'customer' ? '👤' : '🏢'} ${escapeHtml(comp.name)}` : 'حساب غير محدد'} ${comp && comp.isDeleted ? '<span class="text-red-400 text-xs">(محذوفة)</span>' : ''}</td>
                     <td class="p-4 font-mono font-bold text-white">${formatMoney(t.amount)} ${curr}</td>
                     <td class="p-4 font-bold text-blue-400">${accName}</td>
                     <td class="p-4 text-xs text-gray-300 max-w-xs break-words">${escapeHtml(t.note || '-')}</td>
@@ -2257,7 +2305,7 @@
                 const comp = (appDb.companies || []).find(c => c.id === t.companyId);
                 const state = t.finalChecked ? '<span class="text-emerald-400 font-bold">مكتمل نهائي</span>' : (t.finalDueDate < today ? '<span class="text-red-400 font-black">متأخر</span>' : (t.finalDueDate === today ? '<span class="text-amber-300 font-black">موعد اليوم</span>' : '<span class="text-sky-300">قادم</span>'));
                 const files = (t.attachments || []).map(a => `<button class="file-chip ${a.type === 'image' ? 'img' : a.type === 'pdf' ? 'pdf' : ''}" onclick="openSavedSwftAttachment('${t.id}','${a.id}')" title="${escapeHtml(a.name)}">${a.type === 'image' ? '🖼️' : '📄'} ${escapeHtml(a.name)}</button>`).join(' ') || '—';
-                return `<tr class="hover:bg-white/5"><td class="p-3 font-mono font-black ${t.finalDueDate < today && !t.finalChecked ? 'text-red-400' : 'text-amber-300'}">${escapeHtml(t.finalDueDate)}</td><td class="p-3">${state}</td><td class="p-3 text-amber-300 font-bold">${escapeHtml(comp ? comp.name : 'شركة غير محددة')}</td><td class="p-3 font-mono">${escapeHtml(t.date || '—')}</td><td class="p-3 font-mono">${formatMoney(t.finalTotal || t.amount)} ${escapeHtml(t.currency || '$')}</td><td class="p-3 text-xs">${files}</td><td class="p-3 text-center"><button onclick="editSwftTransaction('${t.id}')" class="text-amber-300 hover:text-white text-xs font-bold">تعديل</button></td></tr>`;
+                return `<tr class="hover:bg-white/5"><td class="p-3 font-mono font-black ${t.finalDueDate < today && !t.finalChecked ? 'text-red-400' : 'text-amber-300'}">${escapeHtml(t.finalDueDate)}</td><td class="p-3">${state}</td><td class="p-3 text-amber-300 font-bold">${escapeHtml(comp ? ((comp.entityType === 'customer' ? '👤 ' : '🏢 ') + comp.name) : 'حساب غير محدد')}</td><td class="p-3 font-mono">${escapeHtml(t.date || '—')}</td><td class="p-3 font-mono">${formatMoney(t.finalTotal || t.amount)} ${escapeHtml(t.currency || '$')}</td><td class="p-3 text-xs">${files}</td><td class="p-3 text-center"><button onclick="editSwftTransaction('${t.id}')" class="text-amber-300 hover:text-white text-xs font-bold">تعديل</button></td></tr>`;
             }).join('');
         }
 
@@ -2267,7 +2315,8 @@
             select.innerHTML = '';
             appDb.companies.forEach(c => {
                 let tag = c.isDeleted ? ' [سلة المحذوفات]' : '';
-                select.innerHTML += `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.code)})${tag}</option>`;
+                const kind = c.entityType === 'customer' ? 'زبون' : `شركة · ${c.code || ''}`;
+                select.innerHTML += `<option value="${c.id}">${c.entityType === 'customer' ? '👤' : '🏢'} ${escapeHtml(c.name)} (${escapeHtml(kind)})${tag}</option>`;
             });
             renderSwftStatement();
         }
@@ -2279,13 +2328,15 @@
             tbody.innerHTML = '';
             if (!comp) return;
             document.getElementById('pdfCompName').innerText = comp.name + (comp.isDeleted ? ' (محذوفة)' : '');
-            document.getElementById('pdfCompCode').innerText = comp.code;
+            document.getElementById('pdfCompCode').innerText = comp.entityType === 'customer' ? 'زبون' : (comp.code || '—');
+            document.getElementById('pdfCompNameLabel').textContent = comp.entityType === 'customer' ? 'اسم الزبون:' : 'اسم الشركة:';
+            document.getElementById('pdfCompCodeLabel').textContent = comp.entityType === 'customer' ? 'نوع الحساب:' : 'كود الشركة:';
             document.getElementById('pdfStatementDate').innerText = getTodayDateString();
             let trans = appDb.transactions.filter(t => t.companyId === compId);
             let totalAmount = 0;
             let currencyUsed = "$";
             if (trans.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-500">لا توجد معاملات لهذه الشركة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-500">لا توجد معاملات لهذا الحساب.</td></tr>`;
             } else {
                 trans.forEach(t => {
                     let curr = t.currency || '$';
@@ -2311,7 +2362,7 @@
         function printSwftStatement() {
             const compId = document.getElementById('statementSwftCompany').value;
             const comp = appDb.companies.find(c => c.id === compId);
-            if (!comp) { alert('يرجى اختيار شركة.'); return; }
+            if (!comp) { alert('يرجى اختيار حساب.'); return; }
             const trans = appDb.transactions.filter(t => t.companyId === compId);
             const totalAmount = trans.reduce((s, t) => s + Number(t.finalTotal || 0), 0);
             const totalBase = trans.reduce((s, t) => s + Number(t.amount || 0), 0);
@@ -2332,11 +2383,11 @@
             doProPrint({
                 logoLetter: 'S', brandSuffix: 'SWFT',
                 brandTagline: 'SWIFT TRANSFER STATEMENT · كشف حوالات', stampText: 'SWFT',
-                title: `كشف حساب شركة — ${escapeHtml(comp.name)}`,
-                subtitle: `كود الشركة: ${escapeHtml(comp.code)}${comp.isDeleted ? ' · (محذوفة)' : ''}`,
+                title: `${comp.entityType === 'customer' ? 'كشف حساب زبون' : 'كشف حساب شركة'} — ${escapeHtml(comp.name)}`,
+                subtitle: `${comp.entityType === 'customer' ? 'زبون' : `كود الشركة: ${escapeHtml(comp.code || '—')}`}${comp.isDeleted ? ' · (محذوف)' : ''}`,
                 info: [
-                    { label: 'COMPANY NAME', value: escapeHtml(comp.name) },
-                    { label: 'COMPANY CODE', value: escapeHtml(comp.code) },
+                    { label: comp.entityType === 'customer' ? 'CUSTOMER NAME' : 'COMPANY NAME', value: escapeHtml(comp.name) },
+                    { label: comp.entityType === 'customer' ? 'ACCOUNT TYPE' : 'COMPANY CODE', value: comp.entityType === 'customer' ? 'CUSTOMER' : escapeHtml(comp.code || '—') },
                     { label: 'CURRENCY', value: currencyUsed }
                 ],
                 stats: [
@@ -2345,7 +2396,7 @@
                     { label: 'الإجمالي النهائي', value: formatMoney(totalAmount) + ' ' + currencyUsed, color: 'green' }
                 ],
                 tableHeaders: [
-                    { label: 'الشركة' }, { label: 'التاريخ' }, { label: 'المبلغ الأساسي' },
+                    { label: 'صاحب الحساب' }, { label: 'التاريخ' }, { label: 'المبلغ الأساسي' },
                     { label: 'الحساب' }, { label: 'الملاحظات' }, { label: 'الإجمالي' }, { label: 'الموظف / الحساب' }
                 ],
                 rows: rows,
@@ -3207,6 +3258,7 @@
                             users: importedDb.users || [], accessRequests: importedDb.accessRequests || [],
                             westrinAccounts: importedDb.westrinAccounts || [], westrinTransactions: importedDb.westrinTransactions || [], westrinTrash: importedDb.westrinTrash || []
                         };
+                        migrateLegacySwftCustomers();
                         await saveToFirebase(appDb);
                         location.reload();
                     } else { alert('الملف غير مطابق.'); }
@@ -3258,6 +3310,8 @@
                         users: data.users || [], accessRequests: data.accessRequests || [],
                         westrinAccounts: data.westrinAccounts || [], westrinTransactions: data.westrinTransactions || [], westrinTrash: data.westrinTrash || []
                     };
+                    const snapshotCustomersMigrated = migrateLegacySwftCustomers();
+                    if (snapshotCustomersMigrated) scheduleCloudSave();
                     localStorage.setItem('alanhar_db', JSON.stringify(appDb));
                     updateAdminControls();
                     refreshCurrentView();
